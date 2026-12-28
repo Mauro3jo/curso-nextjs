@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 
 interface Props {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 //! En build time
 export async function generateStaticParams() {
@@ -32,7 +32,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }:Props): Promise<Metadata> {
 
   try {
-    const { id, name } = await getPokemon(params.id);
+    const { id, name } = await getPokemon((await params).id);
   
     return {
       title: `#${ id } - ${ name }`,
@@ -74,7 +74,7 @@ const getPokemon = async(id: string): Promise<Pokemon> => {
 
 export default async function PokemonPage({ params }: Props) {
 
-  const pokemon = await getPokemon(params.id);
+  const pokemon = await getPokemon((await params).id);
 
 
   return (
