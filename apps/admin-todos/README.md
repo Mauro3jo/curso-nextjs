@@ -38,3 +38,9 @@ npx prisma generate
 
 
 # Stage
+
+## Offline security verification
+
+This maintenance branch uses Node.js 24, Next.js 16 (Webpack build), React 19 and the stable NextAuth 4 Prisma adapter (`@next-auth/prisma-adapter`). Its regenerated lock keeps the unaffected direct dependencies at their previously resolved versions and no longer resolves the unused vulnerable optional `@auth/core` peer.
+
+Run `npm ci --ignore-scripts`, `npm run prisma:generate`, `npm audit --audit-level=low`, `npm run lint` and `npm run test:offline`. Prisma generation reads the schema, not a database. The tests mock data and authentication interfaces, then build with a test-only local font response and exercise anonymous HTTP routes with synthetic OAuth configuration and an intentionally unreachable loopback database URL. No actual database login, third-party OAuth login, remote images or Inter font appearance is verified. The test `.next` output is not a deployment artifact; verify real infrastructure in an explicitly isolated environment before use.

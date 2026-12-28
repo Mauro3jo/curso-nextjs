@@ -2,7 +2,7 @@ import { WidgetItem } from "@/components";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
-import { authOptions } from "../api/auth/[...nextauth]/route";
+import { authOptions } from "@/auth/auth-options";
 
 export default async function DashboardPage() {
 

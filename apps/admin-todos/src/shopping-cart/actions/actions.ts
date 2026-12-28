@@ -7,7 +7,7 @@ cookie: cart
   'uui-123-3': 2,
 }
 */
-import { getCookie, hasCookie, setCookie } from "cookies-next";
+import { getCookie, hasCookie, setCookie } from "cookies-next/client";
 
 
 export const getCookieCart = ():{ [id: string]:number } => {

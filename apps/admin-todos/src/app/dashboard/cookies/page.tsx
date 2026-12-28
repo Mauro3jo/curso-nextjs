@@ -8,9 +8,9 @@ export const metadata = {
  description: 'SEO Title',
 };
 
-export default function CookiesPage() {
+export default async function CookiesPage() {
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const cookieTab = cookieStore.get('selectedTab')?.value ?? '1';
 
 

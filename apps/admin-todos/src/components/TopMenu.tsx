@@ -13,9 +13,9 @@ const getTotalCount = (cart: { [id: string]: number }):number => {
 }
 
 
-export const TopMenu = () => {
+export const TopMenu = async () => {
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const cart = JSON.parse( cookieStore.get('cart')?.value ?? '{}' );
 
   const totalItems = getTotalCount(cart);
