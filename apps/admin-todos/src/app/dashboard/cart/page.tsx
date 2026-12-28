@@ -30,9 +30,9 @@ const getProductsInCart = ( cart: { [id:string]: number } ): ProductInCart[] => 
 }
 
 
-export default function CartPage() {
+export default async function CartPage() {
 
-  const cookiesStore = cookies();
+  const cookiesStore = await cookies();
   const cart = JSON.parse( cookiesStore.get('cart')?.value ?? '{}' ) as { [id:string]: number };
   const productsInCart = getProductsInCart(cart);
 

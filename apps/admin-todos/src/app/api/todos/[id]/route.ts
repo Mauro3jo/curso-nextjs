@@ -5,9 +5,7 @@ import { NextResponse, NextRequest } from 'next/server';
 import * as yup from 'yup';
 
 interface Segments {
-  params: {
-    id: string;
-  }
+  params: Promise<{ id: string }>;
 }
 
 const getTodo = async( id: string ):Promise<Todo | null> => {
@@ -33,10 +31,11 @@ const getTodo = async( id: string ):Promise<Todo | null> => {
 export async function GET(request: Request, { params }: Segments ) { 
 
   
-  const todo = await getTodo(params.id);
+  const { id } = await params;
+  const todo = await getTodo(id);
 
   if ( !todo ) {
-    return NextResponse.json({ message: `Todo con id ${ params.id } no exite` }, { status: 404 });
+    return NextResponse.json({ message: `Todo con id ${ id } no exite` }, { status: 404 });
   }
 
 
@@ -53,10 +52,11 @@ const putSchema = yup.object({
 export async function PUT(request: Request, { params }: Segments ) { 
 
   
-  const todo = await getTodo(params.id);
+  const { id } = await params;
+  const todo = await getTodo(id);
 
   if ( !todo ) {
-    return NextResponse.json({ message: `Todo con id ${ params.id } no exite` }, { status: 404 });
+    return NextResponse.json({ message: `Todo con id ${ id } no exite` }, { status: 404 });
   }
 
   try {
@@ -64,7 +64,7 @@ export async function PUT(request: Request, { params }: Segments ) {
   
   
     const updatedTodo = await prisma.todo.update({
-      where: { id: params.id },
+      where: { id },
       data: { complete, description }
     })
   

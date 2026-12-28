@@ -4,7 +4,7 @@ import { CiLogout } from 'react-icons/ci';
 import { IoBasketOutline, IoCalendarOutline, IoCheckboxOutline, IoCodeWorkingOutline, IoListOutline, IoPerson, IoPersonOutline } from 'react-icons/io5';
 
 import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { authOptions } from '@/auth/auth-options';
 
 import { SidebarItem } from './SidebarItem';
 import { LogoutButton } from './LogoutButton';
