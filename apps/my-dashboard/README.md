@@ -32,3 +32,9 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## Offline security verification
+
+The maintenance branch uses Node.js 24, Next.js 16 (Webpack build), React 19, Redux Toolkit 2 and React Redux 9. Run `npm ci --ignore-scripts`, `npm audit --audit-level=low`, `npm run lint` and `npm run test:offline` to verify the dependency tree, state reducers, prerendering and dashboard routes with synthetic data.
+
+The offline test runs its own loopback PokeAPI fixture and a test-only local font response, and rejects external fetch requests. It does not download the real Pokémon assets, avatar or Inter font. The generated `.next` directory is not a deployment artifact and does not establish visual fidelity of remote assets. The normal build retains the original API, image and font configuration and needs the real external responses.
