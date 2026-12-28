@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from 'react';
+import { useIsHydrated } from '@/hooks/useIsHydrated';
 
 import Link from "next/link";
 import { IoSearchOutline, IoCartOutline } from "react-icons/io5";
@@ -12,11 +12,9 @@ export const TopMenu = () => {
   const openSideMenu = useUIStore((state) => state.openSideMenu);
   const totalItemsInCart = useCartStore((state) => state.getTotalItems());
   
-  const [loaded, setLoaded] = useState(false);
+  const loaded = useIsHydrated();
 
-  useEffect(() => {
-    setLoaded(true);
-  }, [])
+
   
 
 

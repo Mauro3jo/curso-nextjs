@@ -1,6 +1,6 @@
 'use client';
+import { useIsHydrated } from '@/hooks/useIsHydrated';
 
-import { useEffect, useState } from 'react';
 
 import Image from 'next/image';
 
@@ -13,13 +13,11 @@ export const ProductsInCart = () => {
 
 
 
-  const [loaded, setLoaded] = useState(false);
+  const loaded = useIsHydrated();
   const productsInCart = useCartStore( state => state.cart );
 
 
-  useEffect(() => {
-    setLoaded(true) ;
-  },[]);
+
 
 
 

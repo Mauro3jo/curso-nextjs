@@ -9,15 +9,16 @@ import { Pagination, ProductGrid, Title } from '@/components';
 
 
 interface Props {
-  searchParams: {
+  searchParams: Promise<{
     page?: string; 
-  }
+  }>
 }
 
 
 export default async function Home({ searchParams }: Props) {
 
-  const page = searchParams.page ? parseInt( searchParams.page ) : 1;
+  const { page: pageParam } = await searchParams;
+  const page = pageParam ? parseInt(pageParam) : 1;
 
   const { products, currentPage, totalPages } = await getPaginatedProductsWithImages({ page });
 

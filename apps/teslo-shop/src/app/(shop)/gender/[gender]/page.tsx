@@ -9,20 +9,21 @@ import { redirect } from 'next/navigation';
 
 
 interface Props {
-  params: {
+  params: Promise<{
     gender: string;
-  },
-  searchParams: {
+  }>,
+  searchParams: Promise<{
     page?: string; 
-  }
+  }>
 }
 
 
 export default async function GenderByPage({ params, searchParams }: Props) {
 
-  const { gender } = params;
+  const { gender } = await params;
 
-  const page = searchParams.page ? parseInt( searchParams.page ) : 1;
+  const { page: pageParam } = await searchParams;
+  const page = pageParam ? parseInt(pageParam) : 1;
 
   const { products, currentPage, totalPages } = await getPaginatedProductsWithImages({ 
     page, 
