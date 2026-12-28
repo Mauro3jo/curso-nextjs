@@ -1,0 +1,64 @@
+name: Next.js course security
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  security:
+    name: ${{ matrix.app }} security and offline tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - app: first-steps
+            prisma: false
+          - app: my-dashboard
+            prisma: false
+          - app: admin-todos
+            prisma: true
+          - app: teslo-shop
+            prisma: true
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      PRISMA_HIDE_UPDATE_MESSAGE: '1'
+      PRISMA_GENERATE_SKIP_AUTOINSTALL: 'true'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: apps/${{ matrix.app }}/package-lock.json
+      - name: Install locked dependencies
+        working-directory: apps/${{ matrix.app }}
+        run: npm ci --ignore-scripts
+      - name: Audit all dependencies
+        working-directory: apps/${{ matrix.app }}
+        run: npm audit --audit-level=low
+      - name: Generate Prisma client from schema only
+        if: ${{ matrix.prisma }}
+        working-directory: apps/${{ matrix.app }}
+        env:
+          DATABASE_URL: 'postgresql://fixture:fixture@127.0.0.1:1/fixture'
+        run: npm run prisma:generate
+      - name: Generate route types and typecheck
+        working-directory: apps/${{ matrix.app }}
+        run: |
+          node node_modules/next/dist/bin/next typegen
+          node node_modules/typescript/bin/tsc --noEmit
+      - name: Lint
+        working-directory: apps/${{ matrix.app }}
+        run: npm run lint
+      # The scripts include the relevant root tests and start only local fixtures.
+      # Their build outputs must never be deployed.
+      - name: Run synthetic offline tests and fixture build
+        working-directory: apps/${{ matrix.app }}
+        run: npm run test:offline
