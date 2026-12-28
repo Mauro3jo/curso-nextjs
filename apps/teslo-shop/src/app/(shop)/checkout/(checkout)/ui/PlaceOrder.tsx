@@ -1,6 +1,7 @@
 "use client";
+import { useIsHydrated } from '@/hooks/useIsHydrated';
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from 'next/navigation';
 import clsx from 'clsx';
 
@@ -11,7 +12,7 @@ import { currencyFormat } from '@/utils';
 export const PlaceOrder = () => {
 
   const router = useRouter();
-  const [loaded, setLoaded] = useState(false);
+  const loaded = useIsHydrated();
   const [errorMessage, setErrorMessage] = useState('');
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 
@@ -25,9 +26,7 @@ export const PlaceOrder = () => {
   const cart = useCartStore( state => state.cart );
   const clearCart = useCartStore( state => state.clearCart );
 
-  useEffect(() => {
-    setLoaded(true);
-  }, []);
+
 
 
   const onPlaceOrder = async() => {

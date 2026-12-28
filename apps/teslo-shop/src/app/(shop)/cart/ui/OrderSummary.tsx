@@ -1,22 +1,21 @@
 "use client";
+import { useIsHydrated } from '@/hooks/useIsHydrated';
 
 import { useCartStore } from "@/store";
 import { currencyFormat } from "@/utils";
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export const OrderSummary = () => {
 
   const router = useRouter();
 
-  const [loaded, setLoaded] = useState(false);
+  const loaded = useIsHydrated();
   const { itemsInCart, subTotal, tax, total } = useCartStore((state) =>
     state.getSummaryInformation()
   );
 
-  useEffect(() => {
-    setLoaded(true);
-  }, []);
+
 
 
   useEffect(() => {

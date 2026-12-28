@@ -32,10 +32,12 @@ export const PayPalButton = ({ orderId, amount }: Props) => {
   const createOrder = async(data: CreateOrderData, actions: CreateOrderActions): Promise<string> => {
 
     const transactionId = await actions.order.create({
+      intent: 'CAPTURE',
       purchase_units: [
         {
           invoice_id: orderId,
           amount: {
+            currency_code: 'USD',
             value: `${ rountedAmount }`,
           }
 
@@ -54,7 +56,7 @@ export const PayPalButton = ({ orderId, amount }: Props) => {
   const onApprove = async(data: OnApproveData, actions: OnApproveActions) => {
     
     const details = await actions.order?.capture();
-    if ( !details ) return;
+    if ( !details?.id ) return;
 
     await paypalCheckPayment( details.id );
 
